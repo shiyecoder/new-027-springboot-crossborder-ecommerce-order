@@ -1,0 +1,23 @@
+{
+  "name": "cross-border-oms-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "跨境电商多店铺订单与报关管理系统 · 前端",
+  "scripts": {
+    "dev": "vite --port 5170 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 5170"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.3.2",
+    "axios": "^1.6.8",
+    "echarts": "^5.5.0",
+    "element-plus": "^2.7.3",
+    "vue": "^3.4.27",
+    "vue-router": "^4.3.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.4",
+    "vite": "^5.2.11"
+  }
+}

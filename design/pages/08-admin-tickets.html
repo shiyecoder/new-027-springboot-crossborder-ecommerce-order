@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>客服工单 · 跨境通</title>
+<style>
+:root{
+  --c-primary:#14508C; --c-primary-dark:#0E3A66; --c-primary-light:#E8F0F9;
+  --c-accent:#F2731D; --c-accent-light:#FDF0E6; --c-success:#12A150;
+  --c-warning:#E0A020; --c-danger:#D64545; --c-info:#5B7A99;
+  --c-text:#1D2A36; --c-text-2:#5A6B7B; --c-text-3:#8C9AA8;
+  --c-line:#E3E9F0; --c-bg:#F5F7FA; --c-surface:#fff;
+  --shadow:0 1px 2px rgba(16,36,58,.06),0 4px 12px rgba(16,36,58,.04);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Inter","HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:14px;color:var(--c-text);background:var(--c-bg);
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.app{display:flex;height:100vh;overflow:hidden}
+.side{width:216px;flex:0 0 216px;color:#fff;display:flex;flex-direction:column;overflow:hidden}
+.brand{height:56px;display:flex;align-items:center;gap:10px;padding:0 16px;font-size:15px;font-weight:600;
+  border-bottom:1px solid rgba(255,255,255,.07);white-space:nowrap}
+.brand .dot{width:30px;height:30px;flex:0 0 30px;border-radius:8px;background:var(--c-accent);
+  display:grid;place-items:center;font-size:14px;font-weight:700;color:#fff}
+.nav{flex:1;overflow-y:auto;padding:8px 0 16px}
+.grp{font-size:11px;color:rgba(255,255,255,.42);padding:14px 20px 6px;letter-spacing:.4px}
+.item{display:flex;align-items:center;gap:9px;height:38px;margin:1px 8px;padding:0 12px;border-radius:6px;
+  font-size:13.5px;color:rgba(255,255,255,.78)}
+.item:hover{background:rgba(255,255,255,.08);color:#fff}
+.item.on{background:rgba(255,255,255,.14);color:#fff;font-weight:500;box-shadow:inset 3px 0 0 var(--c-accent)}
+.item svg{width:16px;height:16px;flex:0 0 16px;opacity:.9}
+.navfoot{padding:8px;border-top:1px solid rgba(255,255,255,.07)}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.topbar{height:56px;flex:0 0 56px;background:#fff;border-bottom:1px solid var(--c-line);
+  display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.crumb{font-size:13px;color:var(--c-text-2)}
+.crumb b{color:var(--c-text);font-weight:500}
+.topright{display:flex;align-items:center;gap:12px;font-size:13px}
+.rchip{font-size:12px;padding:2px 8px;border-radius:4px;border:1px solid var(--c-line);color:var(--c-text-2)}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--c-primary-light);color:var(--c-primary);
+  display:grid;place-items:center;font-size:12px;font-weight:600}
+.content{flex:1;overflow-y:auto;padding:20px}
+.content.fit{overflow:hidden;display:flex;flex-direction:column}
+.pagehead{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:16px;flex:0 0 auto}
+.pagehead h1{font-size:22px;font-weight:600;line-height:30px}
+.pagehead p{font-size:13px;color:var(--c-text-3);margin-top:4px}
+.card{background:var(--c-surface);border:1px solid var(--c-line);border-radius:10px;
+  box-shadow:var(--shadow)}
+.pad{padding:16px}
+.grid{display:grid;gap:16px}
+.row{display:flex;gap:16px}
+.between{display:flex;align-items:center;justify-content:space-between}
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12px;color:var(--c-text-2)}
+.inp{height:32px;border:1px solid var(--c-line);border-radius:6px;padding:0 12px;font-size:13.5px;
+  color:var(--c-text);background:#fff;display:flex;align-items:center;min-width:200px}
+.inp.w200{width:200px}.inp.w240{width:240px}.inp.w160{width:160px}.inp.w120{width:120px}
+.inp.ph{color:var(--c-text-3)}
+select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8C9AA8 50%),
+  linear-gradient(135deg,#8C9AA8 50%,transparent 50%);
+  background-position:calc(100% - 16px) 14px,calc(100% - 11px) 14px;
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.btn{height:32px;padding:0 16px;border-radius:6px;font-size:14px;border:1px solid var(--c-line);
+  background:#fff;color:var(--c-text);display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.btn svg{width:14px;height:14px}
+.btn.primary{background:var(--c-primary);border-color:var(--c-primary);color:#fff;font-weight:500}
+.btn.accent{background:var(--c-accent);border-color:var(--c-accent);color:#fff;font-weight:500}
+.btn.danger{background:var(--c-danger);border-color:var(--c-danger);color:#fff}
+.btn.link{border:none;background:none;color:var(--c-primary);padding:0 4px;height:28px}
+table{width:100%;border-collapse:collapse;table-layout:auto}
+thead th{height:40px;background:#F7F9FC;font-size:12px;font-weight:600;color:var(--c-text-2);
+  text-align:left;padding:0 12px;border-bottom:1px solid var(--c-line);white-space:nowrap}
+tbody td{height:44px;padding:0 12px;border-bottom:1px solid #EEF2F7;font-size:13.5px;white-space:nowrap}
+tbody tr:hover{background:#F5F9FE}
+thead th.r,td.r{text-align:right}
+thead th.c,td.c{text-align:center}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:4px;font-size:12px;white-space:nowrap}
+.tag.blue{color:var(--c-primary);background:#E8F0F9}
+.tag.green{color:var(--c-success);background:#E7F6EE}
+.tag.orange{color:var(--c-accent);background:var(--c-accent-light)}
+.tag.yellow{color:#9C6B0A;background:#FCF3DF}
+.tag.red{color:var(--c-danger);background:#FBEDED}
+.tag.gray{color:var(--c-text-2);background:#F1F4F8}
+.pager{display:flex;align-items:center;justify-content:flex-end;gap:8px;height:40px;padding:0 12px;
+  font-size:13px;color:var(--c-text-2)}
+.pg{min-width:32px;height:32px;border:1px solid var(--c-line);border-radius:6px;display:grid;place-items:center;
+  background:#fff;font-size:13px}
+.pg.on{background:var(--c-primary);border-color:var(--c-primary);color:#fff}
+.kpi{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.kpi .k{background:#fff;border:1px solid var(--c-line);border-radius:10px;padding:12px 14px;position:relative;
+  overflow:hidden;box-shadow:var(--shadow)}
+.kpi .k:before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c-primary)}
+.kpi .k.acc:before{background:var(--c-accent)}
+.kpi .k.grn:before{background:var(--c-success)}
+.kpi .k.wrn:before{background:var(--c-warning)}
+.kpi .k.red:before{background:var(--c-danger)}
+.kpi .k.cool:before{background:var(--c-info)}
+.kpi .lab{font-size:12.5px;color:var(--c-text-2)}
+.kpi .val{font-size:24px;font-weight:600;margin-top:6px;letter-spacing:-.4px}
+.kpi .sub{font-size:11.5px;color:var(--c-text-3);margin-top:3px}
+.chart{position:relative;width:100%;min-height:56px;display:flex;align-items:flex-end;justify-content:space-around;
+  gap:6px;padding:10px 4px 0}
+.bar{flex:1;background:linear-gradient(180deg,#3E7BC0,#14508C);border-radius:3px 3px 0 0;position:relative}
+.bar.o{background:linear-gradient(180deg,#F79B57,#F2731D)}
+.bar.g{background:linear-gradient(180deg,#3FC17C,#12A150)}
+.bar span{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10.5px;color:var(--c-text-3)}
+.chartpad{padding-bottom:24px}
+.line{height:1px;background:#EDF1F6;margin:2px 0}
+.muted{color:var(--c-text-3);font-size:12.5px}
+.money{font-weight:600}
+.empty{padding:40px 0;text-align:center;color:var(--c-text-3);font-size:13px}
+.split{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.vchip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:13px;
+  background:var(--c-primary-light);color:var(--c-primary);font-size:12.5px;margin:0 8px 8px 0}
+.timeline{position:relative;padding-left:18px}
+.timeline:before{content:'';position:absolute;left:4px;top:6px;bottom:6px;width:1.5px;background:var(--c-line)}
+.tli{position:relative;padding-bottom:14px;font-size:13px}
+.tli:before{content:'';position:absolute;left:-17px;top:5px;width:7px;height:7px;border-radius:50%;
+  background:#fff;border:2px solid var(--c-primary)}
+.tli.done:before{background:var(--c-primary)}
+.donut{width:130px;height:130px;border-radius:50%;
+  background:conic-gradient(#14508C 0 46%,#F2731D 46% 72%,#12A150 72% 88%,#E0A020 88% 96%,#5B7A99 96% 100%);
+  display:grid;place-items:center;position:relative}
+.donut:after{content:'';position:absolute;inset:20px;background:#fff;border-radius:50%}
+.donut b{position:relative;z-index:1;font-size:15px}
+.lgd{display:flex;flex-direction:column;gap:9px;font-size:12.5px;color:var(--c-text-2)}
+.lgd i{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:7px}
+</style></head>
+<body><div class="app">
+<aside class="side" style="background:#0E3A66">
+  <div class="brand"><span class="dot">管</span>跨境通 · 平台管理</div>
+  <nav class="nav"><div class="grp">工作台</div><a class="item" href="admin-dashboard.html"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/></svg>平台总览</a><div class="grp">交易</div><a class="item" href="admin-shops.html"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l2-5h14l2 5M5 11v9h14v-9M10 20v-5h4v5"/></svg>店铺管理</a><a class="item" href="admin-orders.html"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></svg>订单管理</a><a class="item" href="admin-logistics.html"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h10v10H2zM12 9h4l3 3v4h-7"/></svg>物流管理</a><div class="grp">报关</div><a class="item" href="admin-declarations.html"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15h12M8 15v-4a4 4 0 018 0v4M4 18h16v3H4z"/></svg>报关资料</a><a class="item" href="admin-goods.html"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 3H20v8.5L11 20.5 3.5 13z"/></svg>品名库</a><div class="grp">客服</div><a class="item on" href="admin-tickets.html"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>客服工单</a><div class="grp">财务</div><a class="item" href="admin-rates.html"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a8 8 0 0113.6-2.6L20 8M20 4v4h-4M20 16a8 8 0 01-13.6 2.6L4 16M4 20v-4h4"/></svg>汇率管理</a><a class="item" href="admin-settlements.html"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 8h14M2.5 14L5 8l2.5 6zM16.5 14L19 8l2.5 6zM8 20h8"/></svg>结算对账</a><a class="item" href="admin-profit.html"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M7 15l4-5 3 3 5-7"/></svg>毛利分析</a><div class="grp">系统</div><a class="item" href="admin-users.html"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.4A3.6 3.6 0 1012 11.6 3.6 3.6 0 0012 4.4zM4.5 20a7.5 7.5 0 0115 0"/></svg>用户管理</a><a class="item" href="admin-roles.html"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM8.5 11a2 2 0 100-.1M5.5 16a3.2 3.2 0 016 0M14 10h4"/></svg>角色管理</a><a class="item" href="admin-notices.html"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l7 4V6l-7 4zM18 9a4 4 0 010 6"/></svg>公告管理</a><a class="item" href="admin-logs.html"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 100 17 8.5 8.5 0 000-17zM12 7.5V12l3 2"/></svg>操作日志</a><div class="navfoot"><a class="item" href="35-account.html"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.4A3.6 3.6 0 1012 11.6 3.6 3.6 0 0012 4.4zM4.5 20a7.5 7.5 0 0115 0"/></svg>个人信息</a></div></nav>
+</aside>
+<div class="main">
+  <div class="topbar">
+    <div class="crumb">客服工单 / <b>客服工单</b></div>
+    <div class="topright"><span class="rchip">平台管理员</span>
+      <span class="avatar">陈</span><span>陈嘉禾</span>
+      <a class="btn link" href="01-login.html">退出</a></div>
+  </div>
+  <div class="content">
+    <div class="pagehead"><div><h1>客服工单</h1><p>退款、纠纷、物流异常的集中处理</p></div></div>
+    <div class="card pad" style="margin-bottom:16px"><div class="filters"><div class="field"><label>工单类型</label><select class="inp w200"><option>全部类型</option></select></div><div class="field"><label>处理状态</label><select class="inp w200"><option>全部状态</option></select></div><div class="field"><label>客服</label><select class="inp w200"><option>全部客服</option></select></div><div class="field"><label>关键词</label><div class="inp w240 ph">订单号或关键词</div></div><button class="btn primary"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM16 16l4 4"/></svg>查询</button><button class="btn ">重置</button><button class="btn accent"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>新建工单</button></div></div><div class="card"><table><thead><tr><th class="">工单号</th><th class="">关联订单</th><th class="c">类型</th><th class="">问题描述</th><th class="">处理人</th><th class="c">状态</th><th class="">创建时间</th><th class="">操作</th></tr></thead><tbody><tr><td class="">GD-20261101-0158</td><td class="">SO-20261031-0818</td><td class="c"><span class="tag orange">退款</span></td><td class=""><span style="display:inline-block;max-width:340px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle">买家申请退款：尺寸不符，要求全额退回</span></td><td class="">林婉</td><td class="c"><span class="tag orange">待处理</span></td><td class="">2026-11-01 09:40</td></tr><tr><td class="">GD-20261101-0155</td><td class="">SO-20261031-0806</td><td class="c"><span class="tag red">纠纷</span></td><td class=""><span style="display:inline-block;max-width:340px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle">买家发起平台纠纷，称货品与描述不符</span></td><td class="">林婉</td><td class="c"><span class="tag blue">处理中</span></td><td class="">2026-11-01 08:55</td></tr><tr><td class="">GD-20261031-0151</td><td class="">SO-20261031-0799</td><td class="c"><span class="tag yellow">物流异常</span></td><td class=""><span style="display:inline-block;max-width:340px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle">轨迹 5 天未更新，买家催促</span></td><td class="">周牧</td><td class="c"><span class="tag blue">处理中</span></td><td class="">2026-10-31 20:12</td></tr><tr><td class="">GD-20261031-0148</td><td class="">SO-20261030-0761</td><td class="c"><span class="tag blue">咨询</span></td><td class=""><span style="display:inline-block;max-width:340px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle">询问是否支持更改收货地址</span></td><td class="">林婉</td><td class="c"><span class="tag gray">已关闭</span></td><td class="">2026-10-31 15:30</td></tr><tr><td class="">GD-20261031-0142</td><td class="">SO-20261030-0744</td><td class="c"><span class="tag orange">退款</span></td><td class=""><span style="display:inline-block;max-width:340px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle">买家取消订单，已付款未发货</span></td><td class="">周牧</td><td class="c"><span class="tag gray">已关闭</span></td><td class="">2026-10-31 11:05</td></tr></tbody></table><div class="pager"><span>共 386 条</span><span class="pg">1</span><span class="pg on">2</span><span class="pg">3</span><span class="pg">…</span><span class="pg">39</span><select class="inp w100" style="width:104px;height:32px"><option>10 条/页</option></select></div></div><div class="card pad" style="margin-top:16px"><div class="between"><div><div style="font-size:15px;font-weight:600">工单处理 · GD-20261101-0158</div><div class="muted">退款工单关闭前，订单不可标记完成（业务规则 3.4-4）</div></div><div><button class="btn">转纠纷</button> <button class="btn primary">同意退款</button> <button class="btn danger">驳回申请</button></div></div><div style="margin-top:12px" class="muted">处理结果：与买家协商一致，全额退款并承担退货运费 USD 8.50，退款金额 USD 245.00。</div></div>
+  </div>
+</div></div></body></html>

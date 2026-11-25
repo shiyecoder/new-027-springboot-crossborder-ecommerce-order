@@ -1,0 +1,12 @@
+{
+  "no": "027",
+  "lane": 1,
+  "stages": {
+    "design": "done",
+    "build": "done",
+    "verify": "done",
+    "record": "done"
+  },
+  "updated": "2026-11-01 12:55:33",
+  "state_fixed": "2026-11-02 手动补齐：产物已核验（截图/视频/sql/前后端齐全），原状态记录未写回"
+}

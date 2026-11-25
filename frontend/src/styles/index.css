@@ -1,0 +1,102 @@
+
+/* ============================================================
+   跨境通 · 全局样式（与 design/design-system.md 一一对应）
+   ============================================================ */
+:root {
+  --c-primary: #14508C;
+  --c-primary-dark: #0E3A66;
+  --c-primary-light: #E8F0F9;
+  --c-accent: #F2731D;
+  --c-accent-light: #FDF0E6;
+  --c-success: #12A150;
+  --c-warning: #E0A020;
+  --c-danger: #D64545;
+  --c-info: #5B7A99;
+  --c-text: #1D2A36;
+  --c-text-2: #5A6B7B;
+  --c-text-3: #8C9AA8;
+  --c-line: #E3E9F0;
+  --c-bg: #F5F7FA;
+  --c-surface: #fff;
+  --shadow: 0 1px 2px rgba(16, 36, 58, .06), 0 4px 12px rgba(16, 36, 58, .04);
+  --el-color-primary: #14508C;
+  --el-border-radius-base: 6px;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #app { height: 100%; margin: 0; }
+
+body {
+  font-family: "Inter", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  color: var(--c-text);
+  background: var(--c-bg);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 卡片 / 页面标题 */
+.card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+.card.pad { padding: 16px; }
+
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 16px; }
+.page-head h1 { font-size: 22px; font-weight: 600; line-height: 30px; margin: 0; }
+.page-head p { font-size: 13px; color: var(--c-text-3); margin: 4px 0 0; }
+
+.muted { color: var(--c-text-3); font-size: 12.5px; }
+.money { font-weight: 600; }
+
+/* 搜索区：下拉宽度 200-240px（规范要求） */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.filter-bar .el-select { width: 200px; }
+.filter-bar .el-input { width: 220px; }
+
+/* 表格：表头不固定宽度，按内容自适应 */
+.el-table th.el-table__cell {
+  background: #F7F9FC !important;
+  color: var(--c-text-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+.el-table td.el-table__cell { font-size: 13.5px; }
+.el-table .cell { line-height: 22px; }
+
+/* 统计卡 */
+.kpi-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.kpi-row.four { grid-template-columns: repeat(4, 1fr); }
+.kpi {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--c-line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.kpi::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--c-primary);
+}
+.kpi.acc::before { background: var(--c-accent); }
+.kpi.grn::before { background: var(--c-success); }
+.kpi.wrn::before { background: var(--c-warning); }
+.kpi.red::before { background: var(--c-danger); }
+.kpi.cool::before { background: var(--c-info); }
+.kpi .lab { font-size: 12.5px; color: var(--c-text-2); }
+.kpi .val { font-size: 24px; font-weight: 600; margin-top: 6px; letter-spacing: -.4px; }
+.kpi .sub { font-size: 11.5px; color: var(--c-text-3); margin-top: 3px; }
+
+/* 状态点 */
+.dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 6px; }
+
+.el-button--primary { --el-button-bg-color: var(--c-primary); --el-button-border-color: var(--c-primary); }
+.el-tag { border-radius: 4px; }

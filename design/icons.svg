@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!--
+    跨境通 · 图标集（线性图标，24x24 viewBox，stroke-width 1.6，round 端点）
+    用法：<svg class="ic"><use href="icons.svg#order"/></svg>
+    全局 currentColor，颜色跟随文字色
+  -->
+  <defs>
+    <g id="base" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </defs>
+
+  <!-- 工作台：四宫格 -->
+  <symbol id="dashboard" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="7" height="9" rx="1.5"/>
+      <rect x="14" y="3" width="7" height="5" rx="1.5"/>
+      <rect x="14" y="12" width="7" height="9" rx="1.5"/>
+      <rect x="3" y="16" width="7" height="5" rx="1.5"/>
+    </g>
+  </symbol>
+
+  <!-- 店铺：门面 -->
+  <symbol id="shop" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 9.5 5 4h14l2 5.5"/>
+      <path d="M3 9.5a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0"/>
+      <path d="M5 11.5V20h14v-8.5"/>
+      <path d="M10 20v-5h4v5"/>
+    </g>
+  </symbol>
+
+  <!-- 订单：单据 + 勾 -->
+  <symbol id="order" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 3h9l4 4v14H6z"/>
+      <path d="M14 3v5h5"/>
+      <path d="M9 13h6"/>
+      <path d="M9 17h4"/>
+    </g>
+  </symbol>
+
+  <!-- 报关：印章 -->
+  <symbol id="customs" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 15h12"/>
+      <path d="M8 15v-3.5a4 4 0 0 1 8 0V15"/>
+      <rect x="4" y="18" width="16" height="3" rx="1"/>
+      <path d="M10 8h4"/>
+    </g>
+  </symbol>
+
+  <!-- 物流：卡车 -->
+  <symbol id="logistics" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 6h10v10H2z"/>
+      <path d="M12 9h4l3 3v4h-7"/>
+      <circle cx="6.5" cy="18" r="1.8"/>
+      <circle cx="16.5" cy="18" r="1.8"/>
+    </g>
+  </symbol>
+
+  <!-- 工单：对话泡 -->
+  <symbol id="ticket" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 5h16v11H9l-5 4z"/>
+      <path d="M8 9h8"/>
+      <path d="M8 12.5h5"/>
+    </g>
+  </symbol>
+
+  <!-- 品名库：标签 -->
+  <symbol id="goods" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11.5 3H20v8.5L11 20.5 3.5 13z"/>
+      <circle cx="16.2" cy="7" r="1.3"/>
+    </g>
+  </symbol>
+
+  <!-- 汇率：货币循环 -->
+  <symbol id="rate" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 8a8 8 0 0 1 13.6-2.6L20 8"/>
+      <path d="M20 4v4h-4"/>
+      <path d="M20 16a8 8 0 0 1-13.6 2.6L4 16"/>
+      <path d="M4 20v-4h4"/>
+    </g>
+  </symbol>
+
+  <!-- 对账：天平 -->
+  <symbol id="settlement" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 4v16"/>
+      <path d="M5 8h14"/>
+      <path d="M5 8 2.5 14h5z"/>
+      <path d="M19 8l-2.5 6h5z"/>
+      <path d="M8 20h8"/>
+    </g>
+  </symbol>
+
+  <!-- 毛利：折线 -->
+  <symbol id="profit" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 19V5"/>
+      <path d="M4 19h16"/>
+      <path d="M7 15l4-5 3 3 5-7"/>
+    </g>
+  </symbol>
+
+  <!-- 用户 -->
+  <symbol id="user" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="8" r="3.6"/>
+      <path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>
+    </g>
+  </symbol>
+
+  <!-- 角色：证件 -->
+  <symbol id="role" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="14" rx="2"/>
+      <circle cx="8.5" cy="11" r="2"/>
+      <path d="M5.5 16a3.2 3.2 0 0 1 6 0"/>
+      <path d="M14 10h4"/>
+      <path d="M14 13.5h3"/>
+    </g>
+  </symbol>
+
+  <!-- 菜单：列表树 -->
+  <symbol id="menu" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 6h16"/>
+      <path d="M8 12h12"/>
+      <path d="M8 18h12"/>
+      <circle cx="4.5" cy="12" r=".9" fill="currentColor"/>
+      <circle cx="4.5" cy="18" r=".9" fill="currentColor"/>
+    </g>
+  </symbol>
+
+  <!-- 公告：喇叭 -->
+  <symbol id="notice" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 10v4h3l7 4V6l-7 4z"/>
+      <path d="M18 9a4 4 0 0 1 0 6"/>
+      <path d="M7 14v5h3v-3.6"/>
+    </g>
+  </symbol>
+
+  <!-- 日志：时钟列表 -->
+  <symbol id="log" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="8.5"/>
+      <path d="M12 7.5V12l3 2"/>
+    </g>
+  </symbol>
+
+  <!-- 同步：双箭头 -->
+  <symbol id="sync" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 9a7 7 0 0 1 11.5-3.5L19 8"/>
+      <path d="M19 4v4h-4"/>
+      <path d="M19 15a7 7 0 0 1-11.5 3.5L5 16"/>
+      <path d="M5 20v-4h4"/>
+    </g>
+  </symbol>
+
+  <!-- 导出 -->
+  <symbol id="export" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 4v10"/>
+      <path d="M8.5 10.5 12 14l3.5-3.5"/>
+      <path d="M5 17v2.5h14V17"/>
+    </g>
+  </symbol>
+
+  <!-- 搜索 -->
+  <symbol id="search" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <circle cx="11" cy="11" r="6.5"/>
+      <path d="M16 16l4 4"/>
+    </g>
+  </symbol>
+
+  <!-- 新增 -->
+  <symbol id="plus" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <path d="M12 5v14"/>
+      <path d="M5 12h14"/>
+    </g>
+  </symbol>
+
+  <!-- 通过 -->
+  <symbol id="check" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 12.5 9 17.5 20 6.5"/>
+    </g>
+  </symbol>
+
+  <!-- 驳回 -->
+  <symbol id="close" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <path d="M6 6l12 12"/>
+      <path d="M18 6 6 18"/>
+    </g>
+  </symbol>
+
+  <!-- 上传 -->
+  <symbol id="upload" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 16V5"/>
+      <path d="M8 9l4-4 4 4"/>
+      <path d="M4 16v3h16v-3"/>
+    </g>
+  </symbol>
+
+  <!-- 空态：空箱子 -->
+  <symbol id="empty" viewBox="0 0 120 88">
+    <g fill="none" stroke="#C9D4E0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 34 60 20l38 14-38 14z"/>
+      <path d="M22 34v28l38 14 38-14V34"/>
+      <path d="M60 48v28"/>
+      <path d="M36 27l38 14"/>
+      <circle cx="96" cy="18" r="7" stroke-dasharray="3 3"/>
+      <path d="M18 68h14M96 72h10" stroke-dasharray="2 4"/>
+    </g>
+  </symbol>
+</svg>

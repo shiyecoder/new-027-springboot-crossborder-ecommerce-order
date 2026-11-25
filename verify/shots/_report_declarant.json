@@ -1,0 +1,58 @@
+[
+  {
+    "page": "27_declarant_board",
+    "url": "/declarant/board",
+    "oneScreen": true,
+    "scrollH": 900,
+    "innerH": 900,
+    "overflowY": 0,
+    "canvases": 2,
+    "brokenImgs": 0,
+    "tableOverflow": 0,
+    "errorToasts": [],
+    "emptyTables": 0,
+    "jsErrors": []
+  },
+  {
+    "page": "28_declarant_pending",
+    "url": "/declarant/pending",
+    "oneScreen": false,
+    "scrollH": 900,
+    "innerH": 900,
+    "overflowY": 0,
+    "canvases": 0,
+    "brokenImgs": 0,
+    "tableOverflow": 0,
+    "errorToasts": [],
+    "emptyTables": 0,
+    "jsErrors": []
+  },
+  {
+    "page": "29_declarant_list",
+    "url": "/declarant/list",
+    "oneScreen": false,
+    "scrollH": 900,
+    "innerH": 900,
+    "overflowY": 0,
+    "canvases": 0,
+    "brokenImgs": 0,
+    "tableOverflow": 0,
+    "errorToasts": [],
+    "emptyTables": 0,
+    "jsErrors": []
+  },
+  {
+    "page": "30_declarant_goods",
+    "url": "/declarant/goods",
+    "oneScreen": false,
+    "scrollH": 900,
+    "innerH": 900,
+    "overflowY": 0,
+    "canvases": 0,
+    "brokenImgs": 0,
+    "tableOverflow": 0,
+    "errorToasts": [],
+    "emptyTables": 0,
+    "jsErrors": []
+  }
+]

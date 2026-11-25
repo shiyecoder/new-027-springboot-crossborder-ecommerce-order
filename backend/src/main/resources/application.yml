@@ -1,0 +1,60 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+    context-path: /
+
+spring:
+  application:
+    name: cross-border-oms
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/new_027?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    hikari:
+      maximum-pool-size: 16
+      minimum-idle: 4
+      connection-timeout: 30000
+  # 报关附件、店铺 Logo、头像都走 multipart
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 60MB
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    serialization:
+      write-dates-as-timestamps: false
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# 业务参数（对应需求文档 3.4 的关键业务规则）
+app:
+  upload-path: ../uploads
+  jwt:
+    secret: cross-border-oms-2026-secret-key-for-hs256-sign
+    expire-hours: 12
+  # 申报价值下限：不得低于平台成交价的 60%
+  declaration:
+    min-ratio: 0.60
+  # 退款工单未关闭时订单不可标记完成
+  ticket:
+    block-order-complete: true
+
+logging:
+  level:
+    root: warn
+    com.cbec: info
+  file:
+    name: logs/app.log
